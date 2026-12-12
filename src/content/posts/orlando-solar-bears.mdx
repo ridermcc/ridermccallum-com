@@ -9,7 +9,7 @@ tags:
 ---
 The Orlando Solar Bears put [hky.bio/solarbears](https://hky.bio/solarbears) in their Instagram bio this month. This post walks through what that page is, the problem it solves, and the system that builds and runs it.
 
-<Figure src="/notes/orlando-solar-bears/after-desktop.jpg" alt="hky.bio/solarbears during a road game. The next game card has flipped to Watch now." />
+<Figure src="/notes/orlando-solar-bears/hero-before-after.jpg" alt="The bio's link list, and the page that replaced it" />
 
 ## The problem
 
@@ -21,29 +21,25 @@ The bio gives them one link. Behind it is a list. Somebody on staff keeps that l
 
 Orlando's setup was better than most. Five links, clear labels, nothing broken or out of date. Our audit checked every one.
 
-A fan still had to work for it. Tap the bio link, pick from five, land on Ticketmaster's team page, find the right game in a list of 30, then the seat map. Three taps, and the fan does the searching.
+A fan still had to work for it. Tap the bio link, pick from five, land on Ticketmaster's team page, find the right game in a list of 30, then the seat map. Three taps, and the fan does the searching. Our tap walker recorded each step:
 
-<PhotoGrid
-  cols={1}
-  photos={[
-    { src: "/notes/orlando-solar-bears/before-ig-links.jpg", alt: "The Instagram link list: five links" },
-    { src: "/notes/orlando-solar-bears/before-walk.jpg", alt: "The walk from bio to seat map, recorded by our tap walker" },
-  ]}
-/>
+<Figure src="/notes/orlando-solar-bears/tap-walk.jpg" alt="Bio to seat map, as our tap walker captured it on Nov 24" />
 
 ## After
 
-Now the bio holds one link, and the page behind it looks like the team. The next game is the first thing on it, with a button to the ticket page for that exact game. Below it: every game coming up, ticket plans, news, the team shop, leading scorers, video and standings. Tickets still go through Orlando's own box office. hky.bio doesn't sell anything.
+Now the bio holds one link, and the page behind it looks like the team. The next home game is the first thing on it, with a button to the ticket page for that exact game. Below it: every game coming up, ticket plans, news, the team shop, leading scorers, video and standings. Once a fan scrolls, the next game stays pinned at the top with a Tickets button.
+
+Tickets still go through Orlando's own box office. hky.bio doesn't sell anything.
 
 <Video src="/notes/orlando-solar-bears/page-scroll.mp4" poster="/notes/orlando-solar-bears/page-scroll-poster.jpg" alt="Scrolling hky.bio/solarbears on a phone" />
 
 <PhotoGrid
   cols={2}
   photos={[
-    { src: "/notes/orlando-solar-bears/after-next-game.jpg", alt: "Next game, live" },
-    { src: "/notes/orlando-solar-bears/ticket-plans.jpg", alt: "Ticket plans and news" },
-    { src: "/notes/orlando-solar-bears/leading-scorers.jpg", alt: "Leading scorers" },
-    { src: "/notes/orlando-solar-bears/standings.jpg", alt: "Standings" },
+    { src: "/notes/orlando-solar-bears/ticket-plans.jpg", alt: "Ticket plans, news and the shop" },
+    { src: "/notes/orlando-solar-bears/leading-scorers.jpg", alt: "Leading scorers and video" },
+    { src: "/notes/orlando-solar-bears/news.jpg", alt: "News from the team's own site" },
+    { src: "/notes/orlando-solar-bears/standings.jpg", alt: "Standings from the league" },
   ]}
 />
 
@@ -61,41 +57,43 @@ Orlando didn't fill in a form. We built the page before we ever talked to them. 
 
 **The team's own site.** A scraper pulls the logo, news, ticket plans and shop links. Colours and fonts come from opening the team's site in a real browser and reading what's on screen. That is why the page looks like the Solar Bears and not like a template.
 
+<PhotoGrid
+  cols={2}
+  photos={[
+    { src: "/notes/orlando-solar-bears/team-website.jpg", alt: "orlandosolarbearshockey.com" },
+    { src: "/notes/orlando-solar-bears/page-phone.jpg", alt: "hky.bio/solarbears" },
+  ]}
+/>
+
 **Per-game ticket links.** Each home game gets a link to its own ticket page. Away games link to the host team's box office.
 
 **An audit before anyone sees it.** Every build runs checks: dead links, missing logo, ticket links that land on the wrong game, plus a model-based review of the finished page. A build that fails doesn't ship.
 
 ## It keeps itself current
 
-The schedule re-syncs every 15 minutes. News and video pull themselves in. When the puck drops, the next game card flips from Tickets to Watch now and links the stream. The screenshots above were taken during a road game in Rapid City.
+The schedule re-syncs every 15 minutes. News and video pull themselves in. When the puck drops, the next game card switches from Tickets to a Watch button that links the stream, then back to the next home game when it ends.
 
 Nobody at the team updates it. That was the point.
 
-<Figure src="/notes/orlando-solar-bears/sync.jpg" alt="Coming up, news and video, each from its own source" />
-
 ## The tap walk and the invite video
 
-To show a team its own problem, a Playwright agent opens their Instagram like a fan would and walks to a seat map. It counts the taps and screenshots every step. Detectors spot seat maps, login walls and bot checks, and a number we can't verify never gets shown.
+The walk above wasn't done by hand. A Playwright agent opens a team's Instagram like a fan would and walks to a seat map. It counts the taps and screenshots every step. Detectors spot seat maps, login walls and bot checks, and a number we can't verify never gets shown.
 
-Those facts feed a short video made for each team. It opens on their name, replays the walk, then scrolls their hky.bio page. The voice is synthesized, the frames are rendered from HTML, and the whole thing is built from the same data as the page. Orlando's was about 90 seconds.
-
-<PhotoGrid
-  cols={2}
-  photos={[
-    { src: "/notes/orlando-solar-bears/claim-steps.jpg", alt: "From the invite video: claim, edit, go live, link in bio" },
-    { src: "/notes/orlando-solar-bears/insights-sample.jpg", alt: "From the invite video: Insights, sample data" },
-  ]}
-/>
+Those facts feed a short video made for each team. It opens on their name, replays the walk, then scrolls their hky.bio page. The voice is synthesized, the frames are rendered from HTML, and the whole thing is built from the same data as the page. Orlando's ran about 90 seconds.
 
 ## Editing by chat
 
-A team can still change anything. The editor has a Chat tab. A marketer types "hide standings" or "make it feel like game day" and gets a typed change to the page: reorder, hide, show, theme, bulk game edits. The model never writes raw code or URLs onto the page, and every change can be undone.
+A team can still change anything. The editor has a Chat tab. Type what you want in plain words and it becomes a typed change to the page: reorder, hide, show, theme, bulk game edits. The model never writes raw code or URLs onto the page, and every change can be undone.
 
-<Figure src="/notes/orlando-solar-bears/editor.jpg" alt="The editor, on a sandbox team. Edit and Chat on the right." />
+This is the Solar Bears page in our test environment. One sentence, 11 seconds, three changes:
+
+<Figure src="/notes/orlando-solar-bears/chat-edit.jpg" alt="Chat on the Solar Bears page: one request, three changes, and Undo" />
 
 ## What a team sees
 
-Once live, the team gets visits, where fans came from, and ticket taps for every game. A recap email goes out on Sundays. Ticket links carry the team's own tracking codes, so a sale can be tied back to the post that sent the fan.
+Once live, the team sees visits, where fans came from, and ticket taps for every game. Each upcoming game gets a pace line against the team's own past games, so staff know days ahead when a game needs a push. A recap email goes out on Sundays. Ticket links carry the team's own tracking codes, so a sale can be tied back to the post that sent the fan.
+
+<Figure src="/notes/orlando-solar-bears/insights-tickets.jpg" alt="Insights, Tickets tab. Sample numbers on Orlando's real schedule." />
 
 After a team pays, a check runs at 1 hour, 24 hours, 2 days and 7 days to confirm the link is actually in the bio. It looks for Instagram visits first, and only reads the bio if there are none. Orlando's 23 visits came from that check.
 
