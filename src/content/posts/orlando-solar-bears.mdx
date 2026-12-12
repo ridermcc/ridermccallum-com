@@ -1,33 +1,34 @@
 ---
-title: "hky.bio for the Orlando Solar Bears"
+title: hky.bio for the Orlando Solar Bears
 draft: true
-summary: "What a team page is, how it gets built, and what changed for one ECHL team."
+summary: What a team page is, how it gets built, and what changed for one ECHL team.
 date: 2026-12-12
 tags:
   - hky-bio
   - product
 ---
-The Orlando Solar Bears put [hky.bio/solarbears](https://hky.bio/solarbears) in their Instagram bio this month. Here's what that page is and how it works.
+The Orlando Solar Bears put [hky.bio/solarbears](https://hky.bio/solarbears) in their Instagram bio to properly display their offers.
 
-<Figure src="/notes/orlando-solar-bears/hero-before-after.jpg" alt="The bio's link list, and the page that replaced it" />
+<Figure src="/notes/orlando-solar-bears/hero-before-after.jpg" alt="The bio's link list, and the page that replaced it" hideCaption={false} />
 
-## The problem
+## The problem we solve
 
-A fan sees a post and wants to go to a game. They have two questions: when is the next game, and where do I buy tickets?
-
-The bio gives them a list of links. Someone on staff updates it by hand. Nobody sees where fans give up.
+1. Fans, new and old, face friction and confusion coming from social media when purchasing.
+2. Most teams have a list of outdated and/or broken links, with no clear path to purchase.&#x20;
+3. Someone on staff has to update ticket links by hand.
+4. Teams don’t have clear analytics on social traffic.
 
 ## Before
 
 Orlando's bio was in good shape. Five links, all working. A fan still had to do the searching: bio link, pick a link, find the game on Ticketmaster, then seats.
 
-<Figure src="/notes/orlando-solar-bears/tap-walk.jpg" alt="Bio to seat map, as our tap walker captured it" />
+<Figure src="/notes/orlando-solar-bears/tap-walk.jpg" alt="Bio to seat map, as our tap walker captured it" hideCaption={false} />
 
 ## After
 
 One link. The next home game is the first thing on the page, with a button to that game's tickets. Below it: the schedule, ticket plans, news, the shop, scorers, video and standings. Tickets still go through Orlando's own box office.
 
-<Video src="/notes/orlando-solar-bears/page-scroll.mp4" poster="/notes/orlando-solar-bears/page-scroll-poster.jpg" alt="Scrolling hky.bio/solarbears on a phone" />
+<Video src="/notes/orlando-solar-bears/page-scroll.mp4" poster="/notes/orlando-solar-bears/page-scroll-poster.jpg" alt="Scrolling hky.bio/solarbears on a phone" wide={false} hideCaption={false} />
 
 Within six hours of signing up, the page had 23 visits from Instagram.
 
@@ -35,19 +36,13 @@ Within six hours of signing up, the page had 23 visits from Instagram.
 
 We built Orlando's page before we talked to them. The only input was the team name.
 
-<Figure src="/notes/orlando-solar-bears/diagram-build.jpg" alt="From a team name to a live page" />
+<Figure src="/notes/orlando-solar-bears/diagram-build.jpg" alt="From a team name to a live page" hideCaption={false} />
 
 * **The league** sends the schedule, standings and scorers.
 * **The team's website** gives the logo, colours, news, ticket plans and shop.
 * **An audit** checks every link and ticket button before anyone sees the page.
 
-<PhotoGrid
-  cols={2}
-  photos={[
-    { src: "/notes/orlando-solar-bears/team-website.jpg", alt: "Their website" },
-    { src: "/notes/orlando-solar-bears/page-phone.jpg", alt: "Their hky.bio page" },
-  ]}
-/>
+<PhotoGrid photos={[{"src":"/notes/orlando-solar-bears/team-website.jpg","alt":"Their website"},{"src":"/notes/orlando-solar-bears/page-phone.jpg","alt":"Their hky.bio page"}]} cols={2} aspect="" />
 
 After that it runs itself. The schedule re-syncs every 15 minutes. When a game starts, the card switches to a Watch button. Nobody at the team updates anything.
 
@@ -55,13 +50,13 @@ After that it runs itself. The schedule re-syncs every 15 minutes. When a game s
 
 Teams can still change anything by typing what they want. One sentence on Orlando's page, three changes, 11 seconds, with Undo:
 
-<Figure src="/notes/orlando-solar-bears/chat-edit.jpg" alt="One chat request, three changes" />
+<Figure src="/notes/orlando-solar-bears/chat-edit.jpg" alt="One chat request, three changes" hideCaption={false} />
 
 ## What a team sees
 
 Visits, where fans came from, and ticket taps for every game. Each game gets a pace line against the team's past games, so staff know days ahead when one needs a push.
 
-<Figure src="/notes/orlando-solar-bears/insights-tickets.jpg" alt="Insights, Tickets tab. Sample numbers on Orlando's real schedule." />
+<Figure src="/notes/orlando-solar-bears/insights-tickets.jpg" alt="Insights, Tickets tab. Sample numbers on Orlando's real schedule." hideCaption={false} />
 
 We also make each team a short video about their own bio and page. That has its own post: [A video for every team](/posts/team-invite-video).
 
