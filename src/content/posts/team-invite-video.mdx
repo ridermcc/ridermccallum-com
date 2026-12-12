@@ -1,89 +1,55 @@
 ---
 title: "A video for every team"
 draft: true
-summary: "How hky.bio makes a short sales video for each hockey team from that team's own facts, and what is still done by hand."
+summary: "How hky.bio makes a short video for each hockey team from that team's own facts."
 date: 2026-12-12
 tags:
   - hky-bio
   - product
 ---
-Cold email to a hockey team mostly goes unread. Staff get pitched all day, and a generic pitch looks like every other one.
+Cold emails to hockey teams mostly go unread. So before we reach out, we build the team's [hky.bio page](/posts/orlando-solar-bears) and make a short video about them: their bio, the taps a fan takes to a seat today, and their new page.
 
-So for each team we contact, we build their hky.bio page first. Then we make a short video about that team: their name, their Instagram bio, the taps a fan takes from it to a seat today, and their own page. This post is how that video gets made. The page itself is covered in [hky.bio for the Orlando Solar Bears](/posts/orlando-solar-bears).
+This is Orlando's:
 
-This is the one we made for Orlando on Nov 25:
+<Video src="/notes/team-invite-video/orlando-vsl.mp4" poster="/notes/team-invite-video/orlando-vsl-poster.jpg" alt="The Orlando Solar Bears invite video" />
 
-<Video src="/notes/team-invite-video/orlando-vsl.mp4" poster="/notes/team-invite-video/orlando-vsl-poster.jpg" alt="The Orlando Solar Bears invite video, 92 seconds" />
+## How it works
 
-## What one run does
+One script takes a team name and runs on its own.
 
-A script called `run.sh` takes a team name and works through the steps below without anyone at the keyboard. It runs one team at a time and writes a one-line summary per team to a log.
+<Figure src="/notes/team-invite-video/pipeline.jpg" alt="Solid boxes run on their own. Dashed boxes need a person." />
 
-<Figure src="/notes/team-invite-video/pipeline.jpg" alt="The pipeline. Solid boxes run unattended. Dashed boxes need a person." />
+1. **Facts.** Schedule and next home game, from the same data as their page.
+2. **Bio audit.** Every link in their Instagram bio gets opened and checked.
+3. **Tap walk.** Claude, in a real Chrome window, walks from the bio to a seat map and screenshots each step.
+4. **Cut.** Lines are picked to match the facts, then the video renders frame by frame.
 
-**Facts.** The team's league, schedule and next home game come from the same database that builds their page. The video names a specific game, so it picks the first home game far enough out that it hasn't passed by the time someone watches.
+<Figure src="/notes/team-invite-video/bio-audit.jpg" alt="Orlando's bio audit. A link behind a wall counts as unknown, not broken." />
 
-**Bio audit.** Every link in the team's Instagram bio is opened. The audit records where each one lands, the HTTP status, what kind of page it is, and whether it is outdated, a duplicate, mislabeled or not meant for fans.
+## The voice is mine
 
-<Figure src="/notes/team-invite-video/bio-audit.jpg" alt="Orlando's bio audit on Nov 24. Two links sat behind walls and were recorded as unknown." />
+I recorded about 165 lines once. Anything with a number gets one take per value, so a three-tap walk plays the three-tap line. Team names I read in batches: "Hey, Orlando Solar Bears."
 
-Two of Orlando's links returned a wall: an identity check on one ticket link and a bot checkpoint on another. The audit marks those unknown. A wall is not proof a link is broken, and the video never calls a link broken without evidence.
+The template stays the same. The facts, colours, walk and page change per team.
 
-**Tap walk.** Next, an agent walks the path a fan takes, from the bio to a seat map, and saves a screenshot of every screen. It runs as Claude in a real Chrome window. Instagram and the ticket sites block headless browsers, and the rule is to never work around a block: on a wall it waits, tries once more, tries another legitimate route, and otherwise ends the walk at the last clean screen. It never logs in, buys or types personal data.
+<Figure src="/notes/team-invite-video/three-cold-opens.jpg" alt="The opening frame of three team videos" />
 
-**Page capture.** The team's hky.bio page is captured at phone width. The browser clock can be set to the day a fan will watch, so the next game on screen matches the one the video names.
+## Checks
 
-## From facts to a cut
+Every render runs 22 checks, so I don't have to watch every video. The tap count on screen has to match the measured walk, and every claim about the bio needs evidence.
 
-All of that goes into one file per team. A fill step copies facts into it and leaves out anything that isn't checked. Nothing is guessed. Then the cut is assembled from lines I recorded.
-
-**The voice is mine, recorded once.** I read a script of about 165 lines into a mic, with every line written as a whole sentence that stands on its own. Lines that depend on a number get one take per value: "Right now, it takes three taps to get from your bio to a seat" is a separate recording from the four-tap and five-tap versions. There is one line per bio state, one per walk step, and one per section a page can have. After pickup sessions and team names, the bank holds about 550 clips.
-
-The system picks lines from facts. A three-tap walk gets the three-tap line. Walk steps are narrated by what is on screen, not by their position. A line whose fact is missing is skipped.
-
-Team names are the one part a synthetic voice gets wrong, so I read those too: "Hey, Orlando Solar Bears." I record them in batches, about 170 so far.
-
-**Mix and render.** Clips are levelled and laid end to end with gaps that depend on scene changes. Music and effects are generated, then mixed under the voice. The picture is an HTML page that reads the timeline. A headless browser seeks it to each frame and saves it, and ffmpeg joins the frames into an MP4. Orlando's cut is 2,754 frames. Captions and a transcript come from the word timings of each clip.
-
-If a cut runs long, optional lines are dropped one at a time until it fits, then put back one at a time if they still fit.
-
-Every raw screen gets the same treatment. This is the first walk screen, before and after:
-
-<Figure src="/notes/team-invite-video/capture-to-frame.jpg" alt="A raw walk screenshot and the same screen in Orlando's video" />
-
-The template is the same for every team. The facts, colours, logo, walk and page are not:
-
-<Figure src="/notes/team-invite-video/three-cold-opens.jpg" alt="The opening frame of three team videos rendered from the same template" />
-
-## Checks before anyone watches
-
-A render writes a list of checks. They exist so a video can ship without me watching every one. Some are mechanical: the length, clean joins between voice clips, the file itself. Others check the claims: the tap count on screen matches the measured walk, each walk line matches the screen it plays over, every bio claim is shown with its evidence, and every praise line is true.
-
-<Figure src="/notes/team-invite-video/render-checks.jpg" alt="The 22 checks on Orlando's render, all passed" />
-
-A video that passes is uploaded to Mux with signed playback and our captions. The first ten videos needed a person to approve them. After that, a video that passes its checks goes out on its own, and one that fails waits for review. The script uploads to a test environment by default. Uploading to production needs an explicit yes.
-
-The video isn't in the first email. The first email carries a link to the team's page. Once a team replies, they get a link to the video. The app records how far each viewer watches, in quarters, on the team's timeline.
+<Figure src="/notes/team-invite-video/render-checks.jpg" alt="The 22 checks on Orlando's video, all passed" />
 
 ## Orlando
 
-Orlando's bio was already in good shape. The audit found five links, three of them for tickets, and nothing broken, outdated or mislabeled. The walk reached a seat map in three taps: the bio link, the SINGLE GAME TICKETS! link, then the game card on Ticketmaster.
-
-The script assumes most teams have a bio problem. Orlando didn't, so the cut says what the facts say: "Your path to a seat is already short. So this isn't about taps. It's about what a fan sees on the way." Then it shows the same fan on Orlando's page, where the next game is the first thing on screen.
-
-The first build ran 124.6 seconds over 13 scenes. I made two choices by hand in a small override file: no offer lines in this cut, and a different closing line. The final cut is 91.8 seconds, 10 scenes and 35 lines. The closing line is still "Fix your bio link," which fits a team that has a bio problem better than one that doesn't.
-
-Orlando has since signed up. The page post has what happened after.
+Orlando's bio was already clean: five links, nothing broken, three taps to a seat. So their video says it straight: "This isn't about taps. It's about what a fan sees on the way." Orlando has since signed up.
 
 ## What broke
 
-* **The walk is not deterministic.** Between Nov 1 and Nov 5 the runner finished 35 of 45 runs. Six failed while filling the team file, three at export and one reading facts. One team's walk came back as 7, 4, then 6 taps across runs, because the agent took different routes through the same site. That is why the tap count on screen is checked against the measured walk, and why a walk with pacing problems is captured again.
-* **The capture is approximate.** On Orlando's run the Chrome window came up 614 pixels wide instead of 500. The agent read some tap positions off its screenshots and logged them as estimates.
-* **The read runs together.** I don't pause cleanly between lines, so silence can't split the recording. The bank is aligned against the script text using word timestamps, and the last good take after a "redo" wins. The transcriber also marks some first words as zero length, so those edges are found from the audio level.
-* **A video freezes the facts in it.** Games pass. The app hides a video once the game it shows has passed, and the runner can render a new one.
+* **The walk changes.** One team's walk came back as 7, then 4, then 6 taps across runs. That's why the count gets checked.
+* **Runs fail.** Over five days in November, 35 of 45 runs finished.
+* **Videos go stale.** The game in the video passes. The app hides old videos, and a new one can be rendered.
 
-## What's still manual
+## Still by hand
 
-Recording the bank and the team names. Choosing the per-team overrides, like Orlando's. Approving uploads to production. Sending the video link after a team replies. Everything between a team name and a checked MP4 runs on its own.
-
-The render takes about three minutes. A whole run, capture included, took between 3 and 28 minutes per team. The result is a video about one team's own bio and page.
+Recording lines and team names, a few per-team choices, approving uploads, and sending the link once a team replies. Everything from team name to checked video runs on its own, in 3 to 28 minutes.

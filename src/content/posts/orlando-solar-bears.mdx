@@ -7,107 +7,62 @@ tags:
   - hky-bio
   - product
 ---
-The Orlando Solar Bears put [hky.bio/solarbears](https://hky.bio/solarbears) in their Instagram bio this month. This post walks through what that page is, the problem it solves, and the system that builds and runs it.
+The Orlando Solar Bears put [hky.bio/solarbears](https://hky.bio/solarbears) in their Instagram bio this month. Here's what that page is and how it works.
 
 <Figure src="/notes/orlando-solar-bears/hero-before-after.jpg" alt="The bio's link list, and the page that replaced it" />
 
 ## The problem
 
-A team's Instagram is where fans already are. The Solar Bears have close to 69K followers. A fan who sees a post and wants to go to a game has two questions: when is the next game, and where do I buy tickets.
+A fan sees a post and wants to go to a game. They have two questions: when is the next game, and where do I buy tickets?
 
-The bio gives them one link. Behind it is a list. Somebody on staff keeps that list current by hand, week by week, and nobody can see where fans give up on the way to a seat. Most teams never see the seats they didn't sell.
+The bio gives them a list of links. Someone on staff updates it by hand. Nobody sees where fans give up.
 
 ## Before
 
-Orlando's setup was better than most. Five links, clear labels, nothing broken or out of date. Our audit checked every one.
+Orlando's bio was in good shape. Five links, all working. A fan still had to do the searching: bio link, pick a link, find the game on Ticketmaster, then seats.
 
-A fan still had to work for it. Tap the bio link, pick from five, land on Ticketmaster's team page, find the right game in a list of 30, then the seat map. Three taps, and the fan does the searching. Our tap walker recorded each step:
-
-<Figure src="/notes/orlando-solar-bears/tap-walk.jpg" alt="Bio to seat map, as our tap walker captured it on Nov 24" />
+<Figure src="/notes/orlando-solar-bears/tap-walk.jpg" alt="Bio to seat map, as our tap walker captured it" />
 
 ## After
 
-Now the bio holds one link, and the page behind it looks like the team. The next home game is the first thing on it, with a button to the ticket page for that exact game. Below it: every game coming up, ticket plans, news, the team shop, leading scorers, video and standings. Once a fan scrolls, the next game stays pinned at the top with a Tickets button.
-
-Tickets still go through Orlando's own box office. hky.bio doesn't sell anything.
+One link. The next home game is the first thing on the page, with a button to that game's tickets. Below it: the schedule, ticket plans, news, the shop, scorers, video and standings. Tickets still go through Orlando's own box office.
 
 <Video src="/notes/orlando-solar-bears/page-scroll.mp4" poster="/notes/orlando-solar-bears/page-scroll-poster.jpg" alt="Scrolling hky.bio/solarbears on a phone" />
 
-<PhotoGrid
-  cols={2}
-  photos={[
-    { src: "/notes/orlando-solar-bears/ticket-plans.jpg", alt: "Ticket plans, news and the shop" },
-    { src: "/notes/orlando-solar-bears/leading-scorers.jpg", alt: "Leading scorers and video" },
-    { src: "/notes/orlando-solar-bears/news.jpg", alt: "News from the team's own site" },
-    { src: "/notes/orlando-solar-bears/standings.jpg", alt: "Standings from the league" },
-  ]}
-/>
+Within six hours of signing up, the page had 23 visits from Instagram.
 
-<Figure src="/notes/orlando-solar-bears/diagram-path.jpg" alt="Bio to a ticket, before and after" />
+## How it's built
 
-Within six hours of Orlando signing up, the page had 23 visits from Instagram. Small number, early days. It told us the link was in the bio and fans were using it.
-
-## How the page gets built
-
-Orlando didn't fill in a form. We built the page before we ever talked to them. The only input is a team name.
+We built Orlando's page before we talked to them. The only input was the team name.
 
 <Figure src="/notes/orlando-solar-bears/diagram-build.jpg" alt="From a team name to a live page" />
 
-**League feeds.** Schedules, standings and scorers come from the league, not from a person typing. There are adapters for more than a dozen feed types (HockeyTech, the NHL, Sidearm, iCal and others), so the same pipeline works across leagues.
-
-**The team's own site.** A scraper pulls the logo, news, ticket plans and shop links. Colours and fonts come from opening the team's site in a real browser and reading what's on screen. That is why the page looks like the Solar Bears and not like a template.
+* **The league** sends the schedule, standings and scorers.
+* **The team's website** gives the logo, colours, news, ticket plans and shop.
+* **An audit** checks every link and ticket button before anyone sees the page.
 
 <PhotoGrid
   cols={2}
   photos={[
-    { src: "/notes/orlando-solar-bears/team-website.jpg", alt: "orlandosolarbearshockey.com" },
-    { src: "/notes/orlando-solar-bears/page-phone.jpg", alt: "hky.bio/solarbears" },
+    { src: "/notes/orlando-solar-bears/team-website.jpg", alt: "Their website" },
+    { src: "/notes/orlando-solar-bears/page-phone.jpg", alt: "Their hky.bio page" },
   ]}
 />
 
-**Per-game ticket links.** Each home game gets a link to its own ticket page. Away games link to the host team's box office.
-
-**An audit before anyone sees it.** Every build runs checks: dead links, missing logo, ticket links that land on the wrong game, plus a model-based review of the finished page. A build that fails doesn't ship.
-
-## It keeps itself current
-
-The schedule re-syncs every 15 minutes. News and video pull themselves in. When the puck drops, the next game card switches from Tickets to a Watch button that links the stream, then back to the next home game when it ends.
-
-Nobody at the team updates it. That was the point.
-
-## The tap walk and the invite video
-
-The walk above wasn't done by hand. An agent opens a team's Instagram in a real Chrome window, like a fan would, and walks to a seat map. It counts the taps and screenshots every step. It never works around a login wall or bot check, and a number we can't verify never gets shown.
-
-Those facts feed a short video made for each team. It opens on their name, replays the walk, then scrolls their hky.bio page. The voice is my own, picked line by line from a bank I recorded, the frames are rendered from HTML, and the whole thing is built from the same data as the page. Orlando's ran about 90 seconds. How that works is in [A video for every team](/posts/team-invite-video).
+After that it runs itself. The schedule re-syncs every 15 minutes. When a game starts, the card switches to a Watch button. Nobody at the team updates anything.
 
 ## Editing by chat
 
-A team can still change anything. The editor has a Chat tab. Type what you want in plain words and it becomes a typed change to the page: reorder, hide, show, theme, bulk game edits. The model never writes raw code or URLs onto the page, and every change can be undone.
+Teams can still change anything by typing what they want. One sentence on Orlando's page, three changes, 11 seconds, with Undo:
 
-This is the Solar Bears page in our test environment. One sentence, 11 seconds, three changes:
-
-<Figure src="/notes/orlando-solar-bears/chat-edit.jpg" alt="Chat on the Solar Bears page: one request, three changes, and Undo" />
+<Figure src="/notes/orlando-solar-bears/chat-edit.jpg" alt="One chat request, three changes" />
 
 ## What a team sees
 
-Once live, the team sees visits, where fans came from, and ticket taps for every game. Each upcoming game gets a pace line against the team's own past games, so staff know days ahead when a game needs a push. A recap email goes out on Sundays. Ticket links carry the team's own tracking codes, so a sale can be tied back to the post that sent the fan.
+Visits, where fans came from, and ticket taps for every game. Each game gets a pace line against the team's past games, so staff know days ahead when one needs a push.
 
 <Figure src="/notes/orlando-solar-bears/insights-tickets.jpg" alt="Insights, Tickets tab. Sample numbers on Orlando's real schedule." />
 
-After a team pays, a check runs at 1 hour, 24 hours, 2 days and 7 days to confirm the link is actually in the bio. It looks for Instagram visits first, and only reads the bio if there are none. Orlando's 23 visits came from that check.
+We also make each team a short video about their own bio and page. That has its own post: [A video for every team](/posts/team-invite-video).
 
-## How it ships
-
-It is mostly me and Claude Code, so the guardrails matter more than usual.
-
-* Over 700 test files, plus a database test suite that runs as the real user roles to prove one team can't read another's data.
-* Ratchets on lint errors, file size, dead code and test coverage. Each can only go down.
-* A guard that stops any script, test or agent from writing to production without a person approving it.
-* A screenshot tool that opens a page at phone and desktop size and reports layout problems before I look at it.
-
-The stack is Next.js, Supabase, Inngest for the pipelines, Vercel, and Claude for the reading and reviewing.
-
-## What's next
-
-More teams in more leagues, and closing the loop on ticket sales: from "a fan tapped Tickets" to "a fan bought a seat." If you work for a team, the page for yours might already exist.
+If you work for a team, the page for yours might already exist.
