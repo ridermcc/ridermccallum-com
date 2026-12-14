@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Blog editor
 
-Posts can be written and published from /keystatic (Keystatic, git-based). See `docs/blog-editor.md`. Posts use YAML frontmatter with a `draft` flag, and must stay editor-compatible: no `import`/`export` lines and no raw HTML tags in post MDX. Use markdown links and the registered components (`Figure`, `PhotoGrid`, `Video`).
+Posts can be written and published from /keystatic (Keystatic, git-based). See `docs/blog-editor.md`. Posts use YAML frontmatter with a `draft` flag, and must stay editor-compatible: no `import`/`export` lines and no raw HTML tags in post MDX. Use markdown links and the registered components (`Figure`, `PhotoGrid`, `Video`, `PhoneScroll`).
 
 ## Photo workflow
 

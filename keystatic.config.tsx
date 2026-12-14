@@ -1,6 +1,6 @@
 import { collection, config, fields } from "@keystatic/core";
 import { block } from "@keystatic/core/content-components";
-import { FigurePreview, PhotoGridPreview, VideoPreview } from "@/components/editor/previews";
+import { FigurePreview, PhoneScrollPreview, PhotoGridPreview, VideoPreview } from "@/components/editor/previews";
 
 // Post editor at /keystatic. In dev it reads and writes the files on disk.
 // In production it signs in with GitHub and commits straight to main, which
@@ -91,6 +91,16 @@ export default config({
                   ],
                   defaultValue: "",
                 }),
+              },
+            }),
+            PhoneScroll: block({
+              label: "Phone (scrollable)",
+              description: "A full-page phone screenshot (390px wide) the reader scrolls inside a phone frame.",
+              ContentView: PhoneScrollPreview,
+              schema: {
+                src: fields.image({ label: "Full-page screenshot", ...media, validation: { isRequired: true } }),
+                alt: fields.text({ label: "Alt text / caption" }),
+                hideCaption: fields.checkbox({ label: "Hide caption" }),
               },
             }),
             Video: block({

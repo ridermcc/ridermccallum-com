@@ -65,3 +65,14 @@ export function VideoPreview({ value }: { value: { src: Asset; poster: Asset; al
     </div>
   );
 }
+
+export function PhoneScrollPreview({ value }: { value: { src: Asset; alt: string; hideCaption: boolean } }) {
+  return (
+    <div>
+      <div style={{ width: 140, height: 300, overflow: "auto", borderRadius: 18, border: "6px solid #1b1b1f" }}>
+        <Thumb file={value.src} alt={value.alt} />
+      </div>
+      {value.alt ? <p style={caption}>{value.hideCaption ? `(hidden) ${value.alt}` : value.alt}</p> : null}
+    </div>
+  );
+}
