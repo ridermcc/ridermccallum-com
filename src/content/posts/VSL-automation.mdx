@@ -1,5 +1,5 @@
 ---
-title: A video for every team
+title: Automating Video Sales Letters
 draft: true
 summary: >-
   How hky.bio makes a short video for each hockey team from that team's own
@@ -17,7 +17,7 @@ We reach hockey teams in three steps:
 
 This post is about step 2: how one script makes that video for any team. This is Orlando's:
 
-<Video src="/notes/team-invite-video/orlando-vsl.mp4" poster="/notes/team-invite-video/orlando-vsl-poster.jpg" alt="The Orlando Solar Bears invite video" wide={false} hideCaption={false} />
+<Video src="/notes/VSL-automation/orlando-vsl.mp4" poster="/notes/VSL-automation/orlando-vsl-poster.jpg" alt="The Orlando Solar Bears invite video" wide={false} hideCaption={false} />
 
 ## Where it fits
 
@@ -34,14 +34,14 @@ Either way, the next step is the call.
 
 One script takes a team name and runs on its own.
 
-<Figure src="/notes/team-invite-video/pipeline.jpg" alt="Solid boxes run on their own. Dashed boxes need a person." hideCaption={false} />
+<Figure src="/notes/VSL-automation/pipeline.jpg" alt="Solid boxes run on their own. Dashed boxes need a person." hideCaption={false} />
 
 1. **Facts.** Schedule and next home game, from the same data as their page.
 2. **Bio audit.** Every link in their Instagram bio gets opened and checked.
 3. **Tap walk.** Claude, in a real Chrome window, walks from the bio to a seat map and screenshots each step.
 4. **Cut.** Lines are picked to match the facts, then the video renders frame by frame.
 
-<Figure src="/notes/team-invite-video/bio-audit.jpg" alt="Orlando's bio audit. A link behind a wall counts as unknown, not broken." hideCaption={false} />
+<Figure src="/notes/VSL-automation/bio-audit.jpg" alt="Orlando's bio audit. A link behind a wall counts as unknown, not broken." hideCaption={false} />
 
 ## The voice is mine
 
@@ -49,13 +49,13 @@ I recorded about 165 lines once. Anything with a number gets one take per value,
 
 The template stays the same. The facts, colours, walk and page change per team.
 
-<Figure src="/notes/team-invite-video/three-cold-opens.jpg" alt="The opening frame of three team videos" hideCaption={false} />
+<Figure src="/notes/VSL-automation/three-cold-opens.jpg" alt="The opening frame of three team videos" hideCaption={false} />
 
 ## Checks
 
 Every render runs 22 checks, so I don't have to watch every video. The tap count on screen has to match the measured walk, and every claim about the bio needs evidence.
 
-<Figure src="/notes/team-invite-video/render-checks.jpg" alt="The 22 checks on Orlando's video, all passed" hideCaption={false} />
+<Figure src="/notes/VSL-automation/render-checks.jpg" alt="The 22 checks on Orlando's video, all passed" hideCaption={false} />
 
 ## Orlando
 
