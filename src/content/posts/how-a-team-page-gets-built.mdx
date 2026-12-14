@@ -9,9 +9,9 @@ tags:
   - hky-bio
   - product
 ---
-[Orlando's page](/posts/solar-bears) was built from one input: the team name. This post is how.
+I played for the Fort McMurray Oil Barons, so they are the example here. [A team page](/posts/solar-bears) on hky.bio starts from one input: the team name. This post is what the system reads for the Oil Barons and how it checks it. The Oil Barons have not claimed a page, so none of this is live.
 
-<Figure src="/notes/how-a-team-page-gets-built/pipeline.jpg" alt="One team name in. The league, the team's site and its socials fill the page. A critic and an audit check it." hideCaption={false} />
+<Figure src="/notes/how-a-team-page-gets-built/pipeline-fmob.jpg" alt="One input, Fort McMurray Oil Barons. The league, the team's site and its socials fill the page. A critic and an audit check it." hideCaption={false} />
 
 ## Why it's hard
 
@@ -21,11 +21,11 @@ So models read, and code checks what they read. The rule in the code: a wrong bl
 
 ## The league
 
-The schedule comes from the league's own feed. Ten readers cover the common platforms: HockeyTech (Orlando's league, the ECHL), the NHL, Liiga, SIDEARM for college, and others. Most readers find their platform from the team's own page. A list of 32 leagues gives hints, never gates. When no reader fits, a model reads the team's schedule page.
+The schedule comes from the league's own feed. Ten readers cover the common platforms: HockeyTech (the Oil Barons' league, the AJHL), the NHL, Liiga, SIDEARM for college, and others. Most readers find their platform from the team's own page. A list of 32 leagues gives hints, never gates. When no reader fits, a model reads the team's schedule page.
 
-<Figure src="/notes/how-a-team-page-gets-built/many-leagues-one-shape.jpg" alt="Different feed formats become one game row. Every result is checked as a season before it is saved." hideCaption={false} />
+<Figure src="/notes/how-a-team-page-gets-built/many-leagues-one-shape-fmob.jpg" alt="Different feed formats become one game row: the Oil Barons at Bonnyville on Dec 15. Every result is checked as a season before it is saved." hideCaption={false} />
 
-Every result is checked as a season before it's saved. The team can't play itself. The home and away split can't be lopsided. The season can't run far past the league's length (72 games in the ECHL). If a reader fails, the next one runs. If all fail, nothing is written and the page keeps its games.
+Every result is checked as a season before it's saved. The team can't play itself. The home and away split can't be lopsided. The season can't run far past the league's length (54 games in the AJHL). If a reader fails, the next one runs. If all fail, nothing is written and the page keeps its games.
 
 A test runs the real sync for 60 teams in 34 leagues.
 
@@ -35,7 +35,7 @@ The same feeds give standings, the top three scorers and opponent crests.
 
 The page should look like the team's site, not a template. Plain HTML often names fonts that never render, so when the static read is thin, a real browser reads the colours the site paints and the fonts it shows. A site font we can't license maps to the closest Google font. The research behind this covered 13 team sites in 13 leagues.
 
-<Figure src="/notes/how-a-team-page-gets-built/site-colours.jpg" alt="Orlando's site and its hky.bio page. Colours sampled from both screenshots." hideCaption={false} />
+<Figure src="/notes/how-a-team-page-gets-built/site-colours-fmob.jpg" alt="The Oil Barons' site at phone width. Navy, gold and white sampled from the screenshot." hideCaption={false} />
 
 The site also gives the logo, news, the shop, a home arena photo and ticket plans. For plans, the model names them and code keeps a number only when its quote is on the page.
 
@@ -63,10 +63,10 @@ Every 15 minutes, the sync engine checks what's due. On game day the schedule is
 
 <Figure src="/notes/how-a-team-page-gets-built/after-launch.jpg" alt="How often each section is read in season." hideCaption={false} />
 
-A team's own edits win. Orlando set 56 watch links by hand. The sync keeps them without asking.
+A team's own edits win. One team set 56 watch links by hand. The sync keeps them without asking.
 
 ## What broke
 
-* **Radio as Watch.** One club's webcast field held its radio stream. For 14 Orlando games, Watch opened an opponent's radio. Audio links can no longer become Watch.
+* **Radio as Watch.** One club's webcast field held its radio stream. For 14 games on one team's page, Watch opened an opponent's radio. Audio links can no longer become Watch.
 * **The wrong team.** A school site serves several teams. A women's page once got the men's schedule and socials. Now every step first works out which team it's reading.
 * **Walled box offices.** One ticket seller blocks every automated read. We don't work around it. Links already saved stay on their games.
