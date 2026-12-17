@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
       { source: "/herbanist-preview", destination: "/herbanist-preview/index.html" },
       { source: "/tantanci-preview", destination: "/tantanci-preview/index.html" },
       { source: "/offseason", destination: "/offseason/index.html" },
+      { source: "/agents", destination: "/agents/index.html" },
     ];
   },
   async headers() {
